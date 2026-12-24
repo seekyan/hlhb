@@ -1,5 +1,5 @@
 /* 欢乐伙伴词语听写 · 离线缓存（仅 PWA 托管使用） */
-const CACHE = 'hw2-v2026-12-25d';
+const CACHE = 'hw2-v2026-12-25e';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
