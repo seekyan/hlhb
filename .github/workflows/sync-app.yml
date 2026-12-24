@@ -1,0 +1,30 @@
+name: sync-app
+on: push
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          set -x
+          curl -fL --retry 3 -o index.new.html "https://aka.doubaocdn.com/s/9Pyi6w7Upt" || rm -f index.new.html
+          curl -fL --retry 3 -o sw.new.js "https://aka.doubaocdn.com/s/tPDHVUkCom" || rm -f sw.new.js
+          ls -l index.new.html sw.new.js || true
+          test -s index.new.html
+          test -s sw.new.js
+          test $(stat -c%s index.new.html) -gt 15000000
+          mv index.new.html index.html
+          mv sw.new.js sw.js
+          grep -c "版本 v2026.12.25d" index.html
+          grep -c 'name="robots" content="noindex' index.html
+          head -2 sw.js
+      - name: commit
+        run: |
+          git config user.name "seekyan"
+          git config user.email "seekyan@users.noreply.github.com"
+          git add index.html sw.js
+          git commit -m "v2026.12.25d 禁止搜索引擎收录 [skip ci]"
+          git push
