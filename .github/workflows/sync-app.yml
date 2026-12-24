@@ -1,0 +1,31 @@
+name: sync-app
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['index.html', 'sw.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          set -e
+          curl -sSL -o index.new "https://aka.doubaocdn.com/s/AqlKywSCP5"
+          curl -sSL -o sw.new "https://aka.doubaocdn.com/s/V02Qp2y37C"
+          ls -l index.new sw.new
+          test $(stat -c%s index.new) -gt 15000000
+          grep -q "v2026.12.25b" index.new
+          head -3 sw.new | grep -q "hw2-v2026-12-25b"
+          mv index.new index.html
+          mv sw.new sw.js
+      - name: commit
+        run: |
+          git config user.name seekyan
+          git config user.email 19379319+seekyan@users.noreply.github.com
+          git add index.html sw.js
+          git diff --cached --quiet && echo none || git commit -m "chore: update app to v2026.12.25b [skip ci]"
+          git push
