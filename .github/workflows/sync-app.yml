@@ -10,19 +10,20 @@ jobs:
       - name: fetch
         run: |
           set -x
-          curl -fL --retry 3 -o index.new.html "https://aka.doubaocdn.com/s/GoLx2nbIS5" || rm -f index.new.html
-          curl -fL --retry 3 -o sw.new.js "https://aka.doubaocdn.com/s/wUE7v0kjUP" || rm -f sw.new.js
+          curl -fL --retry 3 -o index.new.html "https://aka.doubaocdn.com/s/TVyTQubnLP" || rm -f index.new.html
+          curl -fL --retry 3 -o sw.new.js "https://aka.doubaocdn.com/s/dfGhHNormf" || rm -f sw.new.js
           ls -l index.new.html sw.new.js || true
           test -s index.new.html
           test -s sw.new.js
+          test $(stat -c%s index.new.html) -gt 15000000
           mv index.new.html index.html
           mv sw.new.js sw.js
-          grep -c "版本 v2026.12.24" index.html
+          grep -c "版本 v2026.12.25c" index.html
           head -2 sw.js
       - name: commit
         run: |
           git config user.name "seekyan"
           git config user.email "seekyan@users.noreply.github.com"
           git add index.html sw.js
-          git commit -m "读一读改为名家散文节选 [skip ci]"
+          git commit -m "读一读 v2026.12.25c 名家散文节选 [skip ci]"
           git push
