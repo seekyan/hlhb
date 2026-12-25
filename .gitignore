@@ -1,0 +1,13 @@
+# 大文件与备份不进仓库（仓库只放站点运行最小集）
+*.zip
+*.apk
+*.bak
+*.log
+*.docx
+*.keystore
+backups/
+backup*/
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/
