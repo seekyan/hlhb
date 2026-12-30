@@ -1,4 +1,4 @@
-# 欢乐伙伴 · 小学词语听写
+# 欢乐伙伴 词语练习
 
 新加坡《欢乐伙伴》华文词语练习的离线网页版（PWA）：看图选词、连一连、改错字、选一选、读一读（可录音、名家散文节选）、词语听写。覆盖 2上–6下共 77 课。
 
@@ -9,13 +9,13 @@
 
 - `index.html` 整个应用（题库、语音、笔顺、录音、报告全在里面）
 - `sw.js` 离线缓存
-- `manifest.webmanifest` + `icon-180.png` / `icon-512.png` 主屏幕安装信息
+- `manifest.webmanifest` + `icon-180.png` / `icon-512.png` 主屏幕安装信息（图标：卡通小朋友 + 田字格「词」+ 小喇叭）
 - `robots.txt` 禁止搜索引擎收录（`User-agent: *` / `Disallow: /`）
 - `CHANGELOG.md` 版本记录；`README.md` 本文件；`.gitignore` 忽略大文件与备份
 
 ## 站点纪律
 
-- 每次更新：替换 `index.html`，同时把 `sw.js` 第一行 `CACHE` 版本号递增（当前 `hw2-v2026-12-25e`），提交后自动部署。
+- 每次更新：替换 `index.html`，同时把 `sw.js` 第一行 `CACHE` 版本号递增（当前 `hw2-v2026-12-30a`），提交后自动部署。
 - 页面 `<head>` 固定带三条 noindex（robots / googlebot / bingbot），`robots.txt` 保持 `Disallow: /`：凭链接可打开，搜索引擎搜不到。
 - 发布后 `curl` 三查：`sw.js` 第二行是新版本、`index.html` 含 `name="robots" content="noindex`、`robots.txt` 返回 `Disallow: /`。
 - 不要提交：学习记录与备份 JSON、家长密码、教材原页与答案册、截图、docx、ZIP。
