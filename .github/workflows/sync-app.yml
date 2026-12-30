@@ -15,10 +15,10 @@ jobs:
         run: |
           set -e
           echo '--- sw ---'
-          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 'https://aka.doubaocdn.com/s/2zx1VMy78O' -o sw.new.js
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EKDbbgjVRoLpemxXEQ3cqC3Enqf' -o sw.new.js
           grep -q 'hw2-v2026-12-30c' sw.new.js
           echo '--- index ---'
-          curl -4 -fsSL --connect-timeout 15 --max-time 180 --retry 2 'https://aka.doubaocdn.com/s/xHP38UunsG' -o index.new.html
+          curl -4 -fsSL --connect-timeout 15 --max-time 180 --retry 2 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YwPDbFMh6owNRsxITBAcEcDLnii' -o index.new.html
           test $(stat -c%s index.new.html) -gt 17000000
           grep -q 'name="robots" content="noindex' index.new.html
           mv index.new.html index.html
