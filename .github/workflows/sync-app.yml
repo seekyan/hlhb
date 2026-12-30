@@ -13,12 +13,41 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download new app files
         run: |
-          set -e
-          echo '--- sw ---'
-          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EKDbbgjVRoLpemxXEQ3cqC3Enqf' -o sw.new.js
+          set -u
+          DIAG=""
+          fetch(){
+            name=$1; url=$2; out=$3
+            for mode in normal http11; do
+              rm -f "$out"
+              if [ "$mode" = http11 ]; then OPT="--http1.1"; else OPT=""; fi
+              echo "try $name $mode $url"
+              if curl -fsSL $OPT --connect-timeout 8 --max-time 70 "$url" -o "$out"; then
+                sz=$(stat -c%s "$out" 2>/dev/null || echo 0)
+                DIAG="$DIAG\nOK $name $mode size=$sz"
+                echo "OK $name $mode size=$sz"
+                if [ "$sz" -gt 500 ]; then return 0; fi
+              else
+                rc=$?
+                DIAG="$DIAG\nFAIL $name $mode rc=$rc"
+                echo "FAIL $name $mode rc=$rc"
+              fi
+            done
+            return 1
+          }
+          if fetch sw_media 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EKDbbgjVRoLpemxXEQ3cqC3Enqf' sw.new.js; then
+            SRC=media
+          elif fetch sw_aka 'https://aka.doubaocdn.com/s/2zx1VMy78O' sw.new.js; then
+            SRC=aka
+          else
+            printf "$DIAG\n" > sync-debug.txt
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add sync-debug.txt; git commit -m 'debug: sync download failed'; git push origin HEAD:main
+            exit 1
+          fi
           grep -q 'hw2-v2026-12-30c' sw.new.js
-          echo '--- index ---'
-          curl -4 -fsSL --connect-timeout 15 --max-time 180 --retry 2 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YwPDbFMh6owNRsxITBAcEcDLnii' -o index.new.html
+          if [ "$SRC" = media ]; then INDEX_URL='https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YwPDbFMh6owNRsxITBAcEcDLnii'; else INDEX_URL='https://aka.doubaocdn.com/s/xHP38UunsG'; fi
+          fetch index "$INDEX_URL" index.new.html
           test $(stat -c%s index.new.html) -gt 17000000
           grep -q 'name="robots" content="noindex' index.new.html
           mv index.new.html index.html
