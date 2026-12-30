@@ -15,7 +15,7 @@
 
 ## 站点纪律
 
-- 每次更新：替换 `index.html`，同时把 `sw.js` 第一行 `CACHE` 版本号递增（当前 `hw2-v2026-12-30a`），提交后自动部署。
+- 每次更新：替换 `index.html`，同时把 `sw.js` 第一行 `CACHE` 版本号递增（当前 `hw2-v2026-12-30b`），提交后自动部署。
 - 页面 `<head>` 固定带三条 noindex（robots / googlebot / bingbot），`robots.txt` 保持 `Disallow: /`：凭链接可打开，搜索引擎搜不到。
 - 发布后 `curl` 三查：`sw.js` 第二行是新版本、`index.html` 含 `name="robots" content="noindex`、`robots.txt` 返回 `Disallow: /`。
 - 不要提交：学习记录与备份 JSON、家长密码、教材原页与答案册、截图、docx、ZIP。
